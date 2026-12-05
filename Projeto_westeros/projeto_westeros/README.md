@@ -59,12 +59,3 @@ Obs.: cadastre uma casa antes, para ter um `casa_id` válido.
 
 Se algum dado estiver errado, a API responde com erro 422.
 
-## Prints do Swagger
-
-![Rotas no Swagger](prints/01-rotas.png)
-
-![Cadastro de personagem](prints/02-post-personagem.png)
-
-![Listagem de personagens](prints/03-get-lista.png)
-
-![Erro 422](prints/04-erro-422.png)
