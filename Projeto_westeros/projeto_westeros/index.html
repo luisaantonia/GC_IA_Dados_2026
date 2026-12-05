@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro Westeros</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+    <h2>Westeros</h2>
+    <p>Cadastro de personagens</p>
+</header>
+
+<main>
+    <section>
+        <h3>Cadastrar casa</h3>
+        <form action="/casas/site" method="post">
+            <input name="nome" placeholder="Nome da casa" required>
+            <input name="lema" placeholder="Lema" required>
+            <input name="regiao" placeholder="Região" required>
+            <button>Cadastrar casa</button>
+        </form>
+    </section>
+
+    <section>
+        <h3>Novo personagem</h3>
+        <form action="/personagens/site" method="post">
+            <input name="nome" placeholder="Nome do personagem" required>
+
+            <select name="casa_id" required>
+                <option value="">Selecione a casa</option>
+                {% for casa in casas %}
+                <option value="{{ casa.id }}">{{ casa.nome }}</option>
+                {% endfor %}
+            </select>
+
+            <input name="titulo" placeholder="Título">
+            <input type="number" name="idade" placeholder="Idade" min="0" required>
+
+            <select name="vivo">
+                <option value="true">Vivo</option>
+                <option value="false">Morto</option>
+            </select>
+
+            <button>Cadastrar personagem</button>
+        </form>
+    </section>
+
+    <section>
+        <h3>Lista de personagens</h3>
+
+        <table>
+            <tr>
+                <th>Nome</th>
+                <th>Casa</th>
+                <th>Título</th>
+                <th>Idade</th>
+                <th>Situação</th>
+                <th></th>
+            </tr>
+
+            {% for p in personagens %}
+            <tr>
+                <td>{{ p.nome }}</td>
+                <td>{{ p.casa_id }}</td>
+                <td>{{ p.titulo }}</td>
+                <td>{{ p.idade }}</td>
+                <td>{{ "Vivo" if p.vivo else "Morto" }}</td>
+                <td>
+                    <form action="/personagens/site/excluir/{{ p.id }}" method="post">
+                        <button class="excluir">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">Nenhum personagem cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <footer>
+        <a href="/docs">Documentação da API</a>
+    </footer>
+</main>
+
+</body>
+</html>
